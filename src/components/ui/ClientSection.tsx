@@ -155,7 +155,6 @@ export function ClientsSection() {
           eyebrow={clients.eyebrow}
           heading={clients.heading}
           subheading={clients.subheading}
-          gradientEnd="#5eead4"
         />
 
         {clients.movable ? <MovingLogos /> : <StaticLogos />}
