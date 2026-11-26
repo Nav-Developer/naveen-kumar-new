@@ -4,30 +4,22 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import PhoneIcon from "@mui/icons-material/Phone";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 
-const PHONE = "+919XXXXXXXXX";
-const WA = "919XXXXXXXXX";
+const WA = "919345684852";
 const actions = [
-  // {
-  //   label: "Call Franchise Desk",
-  //   href: `tel:${PHONE}`,
-  //   icon: PhoneIcon,
-  //   cls: "bg-wine-950 text-cream-200 border border-gold-400/50",
-  // },
   {
     label: "Mail",
-    href: "/contact#franchise",
+    href: "mailto:codemavericknk@gmail.com",
     icon: StorefrontIcon,
-    cls: "",
+    cls: "bg-surface text-fg border border-line",
   },
   {
     label: "WhatsApp Us",
-    href: `https://wa.me/${WA}?text=Hi%20Naveen%2C%20I%27m%20interested%20in%20a%20franchise`,
+    href: `https://wa.me/${WA}?text=Hi%20Naveen%2C%20I%27m%20interested%20in%20a%20project`,
     icon: WhatsAppIcon,
-    cls: "bg-[#3fa35c] text-white",
+    cls: "bg-fg text-bg border border-transparent",
   },
 ];
 
@@ -69,7 +61,7 @@ export default function StickyCTA() {
       setStatus("error");
     }
   }
-  const data = false;
+
   return (
     <>
       <div
@@ -97,15 +89,13 @@ export default function StickyCTA() {
             ))}
         </AnimatePresence>
 
-        {data && (
-          <button
-            aria-label={fabOpen ? "Close quick actions" : "Open quick actions"}
-            onClick={() => setFabOpen((v) => !v)}
-            className="grid h-14 w-14 place-items-center rounded-full border border-gold-400/60 bg-wine-950 text-gold-400 shadow-2xl transition hover:scale-105 visible-hidden"
-          >
-            {fabOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        )}
+        <button
+          aria-label={fabOpen ? "Close quick actions" : "Open quick actions"}
+          onClick={() => setFabOpen((v) => !v)}
+          className="grid h-14 w-14 place-items-center rounded-full border border-line bg-fg text-bg shadow-2xl transition hover:scale-105"
+        >
+          {fabOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </div>
 
       {/* ---------- Sticky enquiry bar (desktop) ---------- */}
@@ -116,21 +106,21 @@ export default function StickyCTA() {
             animate={{ y: 0 }}
             exit={{ y: 120 }}
             transition={{ type: "spring", damping: 26, stiffness: 220 }}
-            className="fixed inset-x-0 bottom-0 z-50 hidden border-t border-gold-400/40 bg-wine-950/95 backdrop-blur md:block"
+            className="fixed inset-x-0 bottom-0 z-50 hidden border-t border-line bg-surface/95 backdrop-blur md:block"
           >
             <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-4">
               <div className="shrink-0">
-                <p className="font-display text-xl font-bold text-gold-400">
-                  Own a Naveen franchise
+                <p className="font-display text-xl font-bold text-fg">
+                  Have a project in mind?
                 </p>
-                <p className="text-xs text-cream-200/70">
-                  Low investment · Proven model · 30+ outlets
+                <p className="text-xs text-muted">
+                  Web, full-stack, or a portfolio — tell me what you need.
                 </p>
               </div>
 
               {status === "done" ? (
-                <p className="flex-1 text-center font-bold text-gold-400">
-                  Thank you! Our team will call you shortly.
+                <p className="flex-1 text-center font-bold text-fg">
+                  Thank you! I will get back to you shortly.
                 </p>
               ) : (
                 <form
@@ -159,16 +149,16 @@ export default function StickyCTA() {
                   />
                   <button
                     disabled={status === "sending"}
-                    className="shrink-0 rounded-full bg-gold-400 px-8 py-3.5 text-sm font-extrabold text-wine-950 transition hover:brightness-110 disabled:opacity-60"
+                    className="shrink-0 rounded-full bg-fg px-8 py-3.5 text-sm font-extrabold text-bg transition hover:opacity-85 disabled:opacity-60"
                   >
                     {status === "sending"
                       ? "Sending…"
-                      : "Get Franchise Details →"}
+                      : "Get Project Details →"}
                   </button>
                 </form>
               )}
               {status === "error" && (
-                <span className="text-xs text-red-300">Try again</span>
+                <span className="text-xs text-red-500">Try again</span>
               )}
 
               <button
@@ -179,7 +169,7 @@ export default function StickyCTA() {
                     sessionStorage.setItem("bar-dismissed", "1");
                   } catch {}
                 }}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold-400/40 text-gold-400"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-fg"
               >
                 <CloseIcon fontSize="small" />
               </button>

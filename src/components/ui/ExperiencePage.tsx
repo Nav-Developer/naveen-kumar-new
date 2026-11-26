@@ -17,17 +17,15 @@ export default function ExperiencePage() {
           <Chip
             label={experience.eyebrow.toUpperCase()}
             variant="outlined"
-            sx={{ mb: 3, letterSpacing: 3 }}
-          />
-          <Typography
-            variant="h2"
             sx={{
-              fontWeight: 700,
-              background: "linear-gradient(90deg, #a78bfa, #60a5fa)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              mb: 3,
+              letterSpacing: 3,
+              color: "var(--muted)",
+              borderColor: "var(--line)",
+              bgcolor: "var(--surface)",
             }}
-          >
+          />
+          <Typography variant="h2" sx={{ fontWeight: 700, color: "var(--fg)" }}>
             {experience.heading}
           </Typography>
         </Box>
@@ -42,8 +40,7 @@ export default function ExperiencePage() {
               top: 0,
               bottom: 0,
               width: "2px",
-              background:
-                "linear-gradient(180deg, #3b82f6 0%, #22c55e 55%, rgba(255,255,255,0.08) 100%)",
+              background: "var(--line)",
             }}
           />
 
@@ -65,9 +62,8 @@ export default function ExperiencePage() {
                   width: 14,
                   height: 14,
                   borderRadius: "50%",
-                  border: "2px solid #3b82f6",
-                  bgcolor: "#0a0a0c",
-                  boxShadow: "0 0 12px rgba(59,130,246,0.6)",
+                  border: "2px solid var(--fg)",
+                  bgcolor: "var(--surface)",
                 }}
               />
 
@@ -76,12 +72,12 @@ export default function ExperiencePage() {
                 sx={{
                   p: { xs: 2.5, md: 3 },
                   borderRadius: 5,
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  bgcolor: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(14px)",
+                  border: "1px solid var(--line)",
+                  bgcolor: "var(--surface)",
+                  boxShadow: "var(--card-shadow)",
                   transition: "border-color .25s, transform .25s",
                   "&:hover": {
-                    borderColor: "rgba(96,165,250,0.5)",
+                    borderColor: "var(--fg)",
                     transform: "translateY(-3px)",
                   },
                 }}
@@ -97,10 +93,13 @@ export default function ExperiencePage() {
                   }}
                 >
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: 600, color: "var(--fg)" }}
+                    >
                       {item.role}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#3b82f6" }}>
+                    <Typography variant="body2" sx={{ color: "var(--muted)" }}>
                       {item.company}
                     </Typography>
                   </Box>
@@ -111,8 +110,9 @@ export default function ExperiencePage() {
                       borderRadius: 999,
                       fontSize: 12,
                       fontFamily: "monospace",
-                      color: "text.secondary",
-                      bgcolor: "rgba(255,255,255,0.08)",
+                      color: "var(--muted)",
+                      bgcolor: "var(--surface-2)",
+                      border: "1px solid var(--line)",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -130,12 +130,12 @@ export default function ExperiencePage() {
                         display: "flex",
                         gap: 1.25,
                         mb: 1,
-                        color: "rgba(255,255,255,0.75)",
+                        color: "var(--muted)",
                         fontSize: 14,
                         lineHeight: 1.6,
                       }}
                     >
-                      <Box sx={{ color: "#3b82f6", fontSize: 10, mt: "5px" }}>
+                      <Box sx={{ color: "var(--fg)", fontSize: 10, mt: "5px" }}>
                         ▸
                       </Box>
                       {p}
@@ -154,8 +154,9 @@ export default function ExperiencePage() {
                         borderRadius: 999,
                         fontSize: 11,
                         fontFamily: "monospace",
-                        bgcolor: "rgba(255,255,255,0.08)",
-                        color: "rgba(255,255,255,0.85)",
+                        bgcolor: "var(--surface-2)",
+                        color: "var(--fg)",
+                        border: "1px solid var(--line)",
                       }}
                     >
                       {t}

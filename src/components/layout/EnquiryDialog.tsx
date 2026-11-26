@@ -45,16 +45,21 @@ export interface EnquiryDialogProps {
   defaultChannel?: EnquiryChannel;
 }
 
-const accent = {
-  whatsapp: {
-    bg: "linear-gradient(90deg, #16a34a, #22c55e)",
-    hover: "#15803d",
+const textFieldSx = {
+  "& .MuiOutlinedInput-root": {
+    color: "var(--fg)",
+    bgcolor: "var(--surface)",
+    "& fieldset": { borderColor: "var(--line)" },
+    "&:hover fieldset": { borderColor: "var(--fg)" },
+    "&.Mui-focused fieldset": { borderColor: "var(--fg)" },
   },
-  email: {
-    bg: "linear-gradient(90deg, #2563eb, #3b82f6)",
-    hover: "#1d4ed8",
+  "& .MuiInputLabel-root": { color: "var(--muted)" },
+  "& .MuiInputLabel-root.Mui-focused": { color: "var(--fg)" },
+  "& .MuiOutlinedInput-input::placeholder": {
+    color: "var(--muted)",
+    opacity: 1,
   },
-} as const;
+};
 
 export default function EnquiryDialog({
   open,
@@ -138,12 +143,12 @@ export default function EnquiryDialog({
       slotProps={{
         paper: {
           sx: {
-            bgcolor: "#171229",
-            color: "#fff",
-            border: "1px solid rgba(255,255,255,0.1)",
+            bgcolor: "var(--surface)",
+            color: "var(--fg)",
+            border: "1px solid var(--line)",
             borderRadius: 4,
-            backgroundImage:
-              "linear-gradient(145deg, rgba(99,102,241,0.08), transparent)",
+            backgroundImage: "none",
+            boxShadow: "var(--card-shadow)",
           },
         },
       }}
@@ -157,17 +162,19 @@ export default function EnquiryDialog({
         }}
       >
         <Box>
-          <Typography sx={{ fontWeight: 700, fontSize: 20 }}>
+          <Typography
+            sx={{ fontWeight: 700, fontSize: 20, color: "var(--fg)" }}
+          >
             {title}
           </Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5, fontSize: 12 }}>
+          <Typography sx={{ mt: 0.5, fontSize: 12, color: "var(--muted)" }}>
             {subtitle}
           </Typography>
         </Box>
 
         <IconButton
           onClick={onClose}
-          sx={{ color: "#fff" }}
+          sx={{ color: "var(--fg)" }}
           aria-label="Close enquiry"
         >
           <CloseIcon />
@@ -184,8 +191,8 @@ export default function EnquiryDialog({
               p: 1.5,
               mb: 2,
               borderRadius: 2,
-              bgcolor: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.07)",
+              bgcolor: "var(--surface-2)",
+              border: "1px solid var(--line)",
             }}
           >
             {header}
@@ -205,20 +212,21 @@ export default function EnquiryDialog({
           sx={{
             mb: 1,
             "& .MuiToggleButton-root": {
-              color: "rgba(255,255,255,0.6)",
-              borderColor: "rgba(255,255,255,0.12)",
+              color: "var(--muted)",
+              borderColor: "var(--line)",
+              bgcolor: "var(--surface)",
               textTransform: "none",
               fontWeight: 600,
               gap: 1,
               py: 0.9,
             },
             "& .MuiToggleButton-root.Mui-selected": {
-              color: "#fff",
-              bgcolor: "rgba(99,102,241,0.28)",
-              borderColor: "rgba(129,140,248,0.6)",
+              color: "var(--bg)",
+              bgcolor: "var(--fg)",
+              borderColor: "var(--fg)",
             },
             "& .MuiToggleButton-root.Mui-selected:hover": {
-              bgcolor: "rgba(99,102,241,0.38)",
+              bgcolor: "var(--fg)",
             },
           }}
         >
@@ -239,6 +247,7 @@ export default function EnquiryDialog({
           onChange={(e) => setSubject(e.target.value)}
           margin="normal"
           size="small"
+          sx={textFieldSx}
         />
 
         <TextField
@@ -250,9 +259,10 @@ export default function EnquiryDialog({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           margin="normal"
+          sx={textFieldSx}
         />
 
-        <Typography color="text.secondary" sx={{ mt: 1, fontSize: 11 }}>
+        <Typography sx={{ mt: 1, fontSize: 11, color: "var(--muted)" }}>
           {isWhatsApp
             ? "Your enquiry will be opened directly in WhatsApp. You can review and send the message there."
             : "Your enquiry will open in your email app. You can review and send it from there."}
@@ -262,7 +272,7 @@ export default function EnquiryDialog({
       <DialogActions sx={{ px: 3, pb: 3, pt: 1, gap: 1 }}>
         <Button
           onClick={onClose}
-          sx={{ color: "text.secondary", textTransform: "none" }}
+          sx={{ color: "var(--muted)", textTransform: "none" }}
         >
           Cancel
         </Button>
@@ -273,14 +283,22 @@ export default function EnquiryDialog({
           onClick={handleSend}
           disabled={!canSend}
           sx={{
-            background: accent[channel].bg,
-            color: "#fff",
+            background: "var(--fg)",
+            color: "var(--bg)",
             borderRadius: 2,
             px: 2.5,
             textTransform: "none",
             fontWeight: 600,
-            "&:hover": { background: accent[channel].hover },
-            "&.Mui-disabled": { color: "rgba(255,255,255,0.4)" },
+            boxShadow: "none",
+            "&:hover": {
+              background: "var(--fg)",
+              opacity: 0.85,
+              boxShadow: "none",
+            },
+            "&.Mui-disabled": {
+              color: "var(--muted)",
+              bgcolor: "var(--surface-2)",
+            },
           }}
         >
           {isWhatsApp ? "Send via WhatsApp" : "Send via Email"}

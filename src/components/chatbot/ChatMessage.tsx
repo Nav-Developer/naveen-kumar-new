@@ -21,8 +21,8 @@ export default function ChatMessage({ message }: { message: Message }) {
       <div
         className={`max-w-[80%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
           isUser
-            ? "rounded-br-sm bg-gradient-to-r from-[oklch(0.72_0.21_250)] to-[oklch(0.68_0.25_300)] text-white"
-            : "rounded-bl-sm border border-white/10 bg-white/[0.06] text-white/85"
+            ? "rounded-br-sm bg-fg text-bg"
+            : "rounded-bl-sm border border-line bg-surface-2 text-fg"
         }`}
       >
         {message.text}
@@ -34,11 +34,11 @@ export default function ChatMessage({ message }: { message: Message }) {
 export function TypingIndicator() {
   return (
     <div className="flex justify-start">
-      <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.06] px-4 py-3">
+      <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-line bg-surface-2 px-4 py-3">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="h-1.5 w-1.5 rounded-full bg-violet-300"
+            className="h-1.5 w-1.5 rounded-full bg-fg"
             animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
           />

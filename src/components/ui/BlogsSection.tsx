@@ -21,18 +21,18 @@ const cardSx = {
   position: "relative",
   borderRadius: 5,
   overflow: "hidden",
-  border: "1px solid rgba(255,255,255,0.08)",
-  bgcolor: "rgba(255,255,255,0.04)",
+  border: "1px solid var(--line)",
+  bgcolor: "var(--surface)",
   backdropFilter: "blur(14px)",
   transition: "border-color .25s, transform .25s, box-shadow .25s",
 
   "&:hover": {
-    borderColor: "rgba(96,165,250,0.5)",
+    borderColor: "var(--fg)",
     transform: "translateY(-4px)",
-    boxShadow: "0 8px 30px rgba(59,130,246,0.15)",
+    boxShadow: "var(--card-shadow)",
   },
   "&:focus-within": {
-    borderColor: "#60a5fa",
+    borderColor: "var(--fg)",
   },
   // cover zoom on hover
   "&:hover .blog-cover": {
@@ -40,7 +40,7 @@ const cardSx = {
   },
   "&:hover .blog-arrow": {
     transform: "translate(2px, -2px)",
-    bgcolor: "rgba(59,130,246,0.25)",
+    bgcolor: "var(--surface-2)",
   },
 };
 
@@ -72,9 +72,9 @@ function MediumBadge() {
         fontSize: 8.5,
         fontFamily: "monospace",
         letterSpacing: 1,
-        color: "#bfdbfe",
-        bgcolor: "rgba(99,102,241,0.35)",
-        border: "1px solid rgba(129,140,248,0.4)",
+        color: "var(--fg)",
+        bgcolor: "var(--surface)",
+        border: "1px solid var(--line)",
         backdropFilter: "blur(8px)",
       }}
     >
@@ -108,8 +108,7 @@ function Cover({ post, height }: { post: Post; height: number | string }) {
             display: "grid",
             placeItems: "center",
             transition: "transform .5s",
-            background:
-              "radial-gradient(circle at 30% 20%, rgba(59,130,246,0.45), transparent 55%), radial-gradient(circle at 80% 80%, rgba(94,234,212,0.3), transparent 55%), linear-gradient(135deg, #0f172a, #1e1b4b)",
+            background: "var(--surface-2)",
           }}
         >
           <Box
@@ -119,12 +118,12 @@ function Cover({ post, height }: { post: Post; height: number | string }) {
               borderRadius: "50%",
               display: "grid",
               placeItems: "center",
-              bgcolor: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              bgcolor: "var(--surface)",
+              border: "1px solid var(--line)",
               backdropFilter: "blur(8px)",
             }}
           >
-            <ArticleIcon sx={{ fontSize: 26, color: "#93c5fd" }} />
+            <ArticleIcon sx={{ fontSize: 26, color: "var(--fg)" }} />
           </Box>
         </Box>
       )}
@@ -156,9 +155,9 @@ function Tags({ tags }: { tags: string[] }) {
             fontSize: 10,
             fontFamily: "monospace",
             letterSpacing: 0.5,
-            color: "#bfdbfe",
-            bgcolor: "rgba(99,102,241,0.25)",
-            border: "1px solid rgba(129,140,248,0.35)",
+            color: "var(--fg)",
+            bgcolor: "var(--surface-2)",
+            border: "1px solid var(--line)",
           }}
         >
           {tag}
@@ -176,7 +175,7 @@ function Meta({ post }: { post: Post }) {
         alignItems: "center",
         gap: 1.75,
         fontSize: 11.5,
-        color: "text.secondary",
+        color: "var(--muted)",
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
@@ -201,11 +200,12 @@ function ArrowButton() {
         borderRadius: "50%",
         display: "grid",
         placeItems: "center",
-        bgcolor: "rgba(255,255,255,0.07)",
+        bgcolor: "var(--surface-2)",
+        border: "1px solid var(--line)",
         transition: "transform .25s, background-color .25s",
       }}
     >
-      <ArrowOutwardIcon sx={{ fontSize: 15, color: "#3b82f6" }} />
+      <ArrowOutwardIcon sx={{ fontSize: 15, color: "var(--fg)" }} />
     </Box>
   );
 }
@@ -264,7 +264,7 @@ function FeaturedPost({ post }: { post: Post }) {
               fontSize: 10,
               fontFamily: "monospace",
               letterSpacing: 2,
-              color: "#5eead4",
+              color: "var(--muted)",
             }}
           >
             LATEST POST
@@ -278,14 +278,19 @@ function FeaturedPost({ post }: { post: Post }) {
               fontWeight: 700,
               fontSize: { xs: 20, md: 26 },
               lineHeight: 1.25,
+              color: "var(--fg)",
             }}
           >
             {post.title}
           </Typography>
 
           <Typography
-            color="text.secondary"
-            sx={{ mt: 1.25, fontSize: 14, lineHeight: 1.6 }}
+            sx={{
+              mt: 1.25,
+              fontSize: 14,
+              lineHeight: 1.6,
+              color: "var(--muted)",
+            }}
           >
             {post.description}
           </Typography>
@@ -335,16 +340,18 @@ function PostCard({ post, index }: { post: Post; index: number }) {
         <Box sx={{ p: 2.5, display: "flex", flexDirection: "column", flex: 1 }}>
           <Tags tags={post.tags} />
 
-          <Typography sx={{ mt: 1.5, fontWeight: 600, fontSize: 15 }}>
+          <Typography
+            sx={{ mt: 1.5, fontWeight: 600, fontSize: 15, color: "var(--fg)" }}
+          >
             {post.title}
           </Typography>
 
           <Typography
-            color="text.secondary"
             sx={{
               mt: 0.75,
               fontSize: 12.5,
               lineHeight: 1.55,
+              color: "var(--muted)",
               display: "-webkit-box",
               WebkitLineClamp: 3,
               WebkitBoxOrient: "vertical",
@@ -398,7 +405,6 @@ export function BlogsSection() {
           eyebrow={blogs.eyebrow}
           heading={blogs.heading}
           subheading={blogs.subheading}
-          gradientEnd="#5eead4"
         />
 
         <Box sx={{ display: "grid", gap: 2.5 }}>
@@ -436,11 +442,11 @@ export function BlogsSection() {
               textTransform: "none",
               px: 3,
               py: 1,
-              borderColor: "rgba(96,165,250,0.5)",
-              color: "#bfdbfe",
+              borderColor: "var(--line)",
+              color: "var(--fg)",
               "&:hover": {
-                borderColor: "#60a5fa",
-                bgcolor: "rgba(59,130,246,0.1)",
+                borderColor: "var(--fg)",
+                bgcolor: "var(--surface-2)",
               },
             }}
           >

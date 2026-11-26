@@ -3,146 +3,89 @@
 import { useState } from "react";
 import {
   Accordion,
-  AccordionDetails,
   AccordionSummary,
+  AccordionDetails,
   Box,
   Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import type { TimelineItem } from "@/data/about";
+
+type TimelineItem = {
+  title: string;
+  year: string;
+  text?: string;
+  description?: string;
+  summary?: string;
+  details?: string;
+  longText?: string;
+  extra?: string;
+};
 
 export default function TimelineList({ items }: { items: TimelineItem[] }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<number | false>(0);
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      {items.map((t) => (
-        <Accordion
-          key={t.id}
-          expanded={open === t.id}
-          onChange={(_, isOpen) => setOpen(isOpen ? t.id : null)}
-          disableGutters
-          elevation={0}
-          sx={{
-            borderRadius: "16px !important",
-            border: "1px solid rgba(255,255,255,0.08)",
-            bgcolor: "rgba(255,255,255,0.04)",
-            backdropFilter: "blur(12px)",
-            backgroundImage: "none",
-            color: "inherit",
-            "&::before": { display: "none" },
-            "&.Mui-expanded": { borderColor: "rgba(139,92,246,0.45)" },
-          }}
-        >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon sx={{ color: "#a78bfa" }} />}
-            sx={{ px: 3, py: 1 }}
+    <Box sx={{ minWidth: 0 }}>
+      {items.map((item, i) => {
+        const shortText = item.text || item.description || item.summary || "";
+        const longText = item.details || item.longText || item.extra || "";
+
+        return (
+          <Accordion
+            key={item.title}
+            expanded={expanded === i}
+            onChange={(_, isOpen) => setExpanded(isOpen ? i : false)}
+            sx={{
+              mb: 2,
+              borderRadius: 3,
+              overflow: "hidden",
+              bgcolor: "var(--surface)",
+              color: "var(--fg)",
+              border: "1px solid var(--line)",
+              boxShadow: "none",
+              "&:before": { display: "none" },
+              "&.Mui-expanded": {
+                border: "1px solid var(--line)",
+                boxShadow: "var(--card-shadow)",
+              },
+            }}
           >
-            <Box sx={{ width: "100%", pr: 2 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 2,
-                }}
-              >
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                  {t.title}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  sx={{ fontFamily: "monospace", color: "text.secondary" }}
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon sx={{ color: "var(--fg)" }} />}
+              sx={{ px: 3, py: 1 }}
+            >
+              <Box sx={{ width: "100%" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 2,
+                  }}
                 >
-                  {t.year}
+                  <Typography sx={{ fontWeight: 700, color: "var(--fg)" }}>
+                    {item.title}
+                  </Typography>
+                  <Typography sx={{ color: "var(--muted)", fontSize: 14 }}>
+                    {item.year}
+                  </Typography>
+                </Box>
+
+                <Typography sx={{ mt: 1, color: "var(--fg)", fontSize: 15 }}>
+                  {shortText}
                 </Typography>
               </Box>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                {t.description}
-              </Typography>
-            </Box>
-          </AccordionSummary>
-          <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-            <Typography
-              variant="body2"
-              sx={{ lineHeight: 1.8, color: "rgba(255,255,255,0.75)" }}
-            >
-              {t.details}
-            </Typography>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+            </AccordionSummary>
+
+            {longText && (
+              <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
+                <Typography sx={{ color: "var(--muted)", fontSize: 15 }}>
+                  {longText}
+                </Typography>
+              </AccordionDetails>
+            )}
+          </Accordion>
+        );
+      })}
     </Box>
   );
 }
-
-// "use client";
-
-// import {
-//   Accordion,
-//   AccordionDetails,
-//   AccordionSummary,
-//   Box,
-//   Typography,
-// } from "@mui/material";
-// import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-// import type { TimelineItem } from "@/data/about";
-
-// export default function TimelineList({ items }: { items: TimelineItem[] }) {
-//   return (
-//     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-//       {items.map((t) => (
-//         <Accordion
-//           key={t.id}
-//           disableGutters
-//           elevation={0}
-//           sx={{
-//             borderRadius: "16px !important",
-//             border: "1px solid rgba(255,255,255,0.08)",
-//             bgcolor: "rgba(255,255,255,0.04)",
-//             backdropFilter: "blur(12px)",
-//             backgroundImage: "none",
-//             color: "inherit",
-//             "&::before": { display: "none" },
-//             "&.Mui-expanded": { borderColor: "rgba(139,92,246,0.45)" },
-//           }}
-//         >
-//           <AccordionSummary
-//             expandIcon={<ExpandMoreIcon sx={{ color: "#a78bfa" }} />}
-//             sx={{ px: 3, py: 1 }}
-//           >
-//             <Box sx={{ width: "100%", pr: 2 }}>
-//               <Box
-//                 sx={{
-//                   display: "flex",
-//                   justifyContent: "space-between",
-//                   gap: 2,
-//                 }}
-//               >
-//                 <Typography variant="h6" sx={{ fontWeight: 600 }}>
-//                   {t.title}
-//                 </Typography>
-//                 <Typography
-//                   variant="body2"
-//                   sx={{ fontFamily: "monospace", color: "text.secondary" }}
-//                 >
-//                   {t.year}
-//                 </Typography>
-//               </Box>
-//               <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-//                 {t.description}
-//               </Typography>
-//             </Box>
-//           </AccordionSummary>
-//           <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-//             <Typography
-//               variant="body2"
-//               sx={{ lineHeight: 1.8, color: "rgba(255,255,255,0.75)" }}
-//             >
-//               {t.details}
-//             </Typography>
-//           </AccordionDetails>
-//         </Accordion>
-//       ))}
-//     </Box>
-//   );
-// }

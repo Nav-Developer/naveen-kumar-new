@@ -46,16 +46,16 @@ export function ProjectPage() {
                 <button
                   key={c}
                   onClick={() => setActive(c)}
-                  className={`relative px-4 py-2 rounded-full text-sm transition ${
+                  className={`relative px-4 py-2 rounded-full text-sm transition border ${
                     active === c
-                      ? "text-white"
-                      : "text-white/60 hover:text-white"
+                      ? "text-bg border-transparent"
+                      : "text-muted hover:text-fg border-line bg-surface"
                   }`}
                 >
                   {active === c && (
                     <motion.span
                       layoutId="filter-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/30 to-purple-500/30 border border-white/15"
+                      className="absolute inset-0 rounded-full bg-fg"
                       transition={{
                         type: "spring",
                         stiffness: 300,
@@ -83,7 +83,7 @@ export function ProjectPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   whileHover={{ y: -8 }}
-                  className="group relative rounded-3xl overflow-hidden border border-white/10 bg-white/[0.04] backdrop-blur-xl"
+                  className="group relative rounded-3xl overflow-hidden border border-line bg-surface shadow-[var(--card-shadow)]"
                 >
                   {/* Project Image */}
                   <div className="aspect-[4/3] relative overflow-hidden">
@@ -128,38 +128,26 @@ export function ProjectPage() {
                         <ExternalLink className="h-3.5 w-3.5" />
                         Live
                       </a>
-
-                      {/* <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 rounded-xl py-2.5 text-sm font-medium text-white inline-flex items-center justify-center gap-1.5 border border-white/15 bg-black/60 backdrop-blur-xl hover:bg-white/20 active:scale-95 transition"
-                      >
-                        <GithubIcon className="h-3.5 w-3.5" />
-                        Code
-                      </a> */}
                     </div>
                   </div>
 
                   {/* Project Details */}
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-lg font-bold text-white">
-                        {p.title}
-                      </h3>
+                      <h3 className="text-lg font-bold text-fg">{p.title}</h3>
 
-                      <span className="text-[10px] uppercase tracking-widest text-white/60 rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+                      <span className="text-[10px] uppercase tracking-widest text-muted rounded-full border border-line bg-surface-2 px-2 py-0.5">
                         {p.cat}
                       </span>
                     </div>
 
-                    <p className="mt-2 text-sm text-white/60">{p.desc}</p>
+                    <p className="mt-2 text-sm text-muted">{p.desc}</p>
 
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {p.tags.map((t) => (
                         <span
                           key={t}
-                          className="text-[11px] font-mono rounded-md bg-white/5 px-2 py-0.5 text-white/80"
+                          className="text-[11px] font-mono rounded-md bg-surface-2 px-2 py-0.5 text-fg border border-line"
                         >
                           #{t.toLowerCase()}
                         </span>

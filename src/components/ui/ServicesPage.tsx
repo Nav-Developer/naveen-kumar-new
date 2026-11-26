@@ -77,15 +77,15 @@ const cardSx = {
   position: "relative",
   p: 2.5,
   borderRadius: 5,
-  border: "1px solid rgba(255,255,255,0.08)",
-  bgcolor: "rgba(255,255,255,0.04)",
+  border: "1px solid var(--line)",
+  bgcolor: "var(--surface)",
   backdropFilter: "blur(14px)",
   transition: "border-color .25s, transform .25s, box-shadow .25s",
 
   "&:hover": {
-    borderColor: "rgba(96,165,250,0.5)",
+    borderColor: "var(--fg)",
     transform: "translateY(-4px)",
-    boxShadow: "0 8px 30px rgba(59,130,246,0.15)",
+    boxShadow: "var(--card-shadow)",
   },
 };
 
@@ -100,15 +100,17 @@ function IconBubble({
 
   return (
     <Box
+      className="icon-bubble"
       sx={{
         width: tone === "blue" ? 40 : 46,
         height: tone === "blue" ? 40 : 46,
         borderRadius: "50%",
         display: "grid",
         placeItems: "center",
-        bgcolor:
-          tone === "blue" ? "rgba(255,255,255,0.07)" : "rgba(129,140,248,0.22)",
-        color: tone === "blue" ? "#3b82f6" : "#c4b5fd",
+        bgcolor: "var(--surface-2)",
+        color: "var(--fg)",
+        border: "1px solid var(--line)",
+        transition: "background-color .25s, color .25s",
       }}
     >
       <Icon sx={{ fontSize: 18 }} />
@@ -202,22 +204,42 @@ function ServiceCards() {
               cursor: "pointer",
               outline: "none",
               "&:focus-visible": {
-                borderColor: "#60a5fa",
+                borderColor: "var(--fg)",
+              },
+              "&:hover": {
+                borderColor: "var(--fg)",
+                transform: "translateY(-6px)",
+                boxShadow: "var(--card-shadow)",
+              },
+              "&:hover .icon-bubble": {
+                bgcolor: "var(--fg)",
+                color: "var(--bg)",
+                borderColor: "var(--fg)",
+              },
+              "&:hover .enquire-cta": {
+                bgcolor: "var(--fg)",
+                color: "var(--bg)",
+                borderColor: "var(--fg)",
+              },
+              "&:hover .enquire-arrow": {
+                transform: "translate(2px, -2px)",
               },
             }}
           >
             <IconBubble name={s.icon} />
 
-            <Typography sx={{ mt: 3, fontWeight: 600, fontSize: 15 }}>
+            <Typography
+              sx={{ mt: 3, fontWeight: 600, fontSize: 15, color: "var(--fg)" }}
+            >
               {s.title}
             </Typography>
 
             <Typography
-              color="text.secondary"
               sx={{
                 mt: 0.75,
                 fontSize: 12.5,
                 lineHeight: 1.5,
+                color: "var(--muted)",
               }}
             >
               {s.description}
@@ -230,18 +252,46 @@ function ServiceCards() {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                fontSize: 11.5,
-                color: "text.secondary",
+                gap: 1,
               }}
             >
-              <span>
+              <span
+                style={{
+                  fontSize: 11.5,
+                  color: "var(--muted)",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 Starting at{" "}
-                <Box component="b" sx={{ color: "#fff" }}>
+                <Box component="b" sx={{ color: "var(--fg)" }}>
                   {s.price}
                 </Box>
               </span>
 
-              <ArrowOutwardIcon sx={{ fontSize: 13, color: "#3b82f6" }} />
+              <Box
+                className="enquire-cta"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  px: 1.5,
+                  py: 0.5,
+                  borderRadius: 999,
+                  border: "1px solid var(--line)",
+                  bgcolor: "var(--surface-2)",
+                  color: "var(--fg)",
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  transition: "background-color .25s, color .25s",
+                }}
+              >
+                Enquire now
+                <ArrowOutwardIcon
+                  className="enquire-arrow"
+                  sx={{ fontSize: 13, transition: "transform .25s" }}
+                />
+              </Box>
             </Box>
           </MotionBox>
         ))}
@@ -263,10 +313,12 @@ function ServiceCards() {
           <>
             <IconBubble name={selectedService?.icon ?? "web"} />
             <Box>
-              <Typography sx={{ fontSize: 13, fontWeight: 600 }}>
+              <Typography
+                sx={{ fontSize: 13, fontWeight: 600, color: "var(--fg)" }}
+              >
                 {selectedService?.title}
               </Typography>
-              <Typography color="text.secondary" sx={{ fontSize: 11 }}>
+              <Typography sx={{ fontSize: 11, color: "var(--muted)" }}>
                 Starting at {selectedService?.price}
               </Typography>
             </Box>
@@ -288,7 +340,6 @@ export function CurrentServicesSection() {
         eyebrow={services.eyebrow}
         heading={services.heading}
         subheading={services.subheading}
-        gradientEnd="#5eead4"
       />
 
       <ServiceCards />
@@ -307,7 +358,6 @@ export function ServicesSection() {
         eyebrow={services.eyebrow}
         heading={services.heading}
         subheading={services.subheading}
-        gradientEnd="#5eead4"
       />
 
       <ServiceCards />
@@ -355,9 +405,9 @@ export function CreatorHubSection() {
                 fontSize: 8.5,
                 fontFamily: "monospace",
                 letterSpacing: 1,
-                color: "#bfdbfe",
-                bgcolor: "rgba(99,102,241,0.35)",
-                border: "1px solid rgba(129,140,248,0.4)",
+                color: "var(--fg)",
+                bgcolor: "var(--surface-2)",
+                border: "1px solid var(--line)",
               }}
             >
               COMING SOON
@@ -365,11 +415,13 @@ export function CreatorHubSection() {
 
             <IconBubble name={c.icon} tone="violet" />
 
-            <Typography sx={{ mt: 2, fontWeight: 600, fontSize: 15 }}>
+            <Typography
+              sx={{ mt: 2, fontWeight: 600, fontSize: 15, color: "var(--fg)" }}
+            >
               {c.title}
             </Typography>
 
-            <Typography color="text.secondary" sx={{ mt: 0.5, fontSize: 12.5 }}>
+            <Typography sx={{ mt: 0.5, fontSize: 12.5, color: "var(--muted)" }}>
               {c.description}
             </Typography>
           </MotionBox>
