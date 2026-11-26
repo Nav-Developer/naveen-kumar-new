@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import assets from "@/assets";
@@ -34,8 +34,6 @@ const STACK = [
 ];
 
 const PHOTO = assets.images.me;
-
-// true = black & white photo (matches the theme). false = original colours.
 const BLACK_AND_WHITE_PHOTO = true;
 /* -------------------------------------------- */
 
@@ -73,27 +71,306 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
+/* =====================================================
+   DINO GAME  (overlay at the bottom of the hero)
+   - Pixel dino is drawn in code (no image, no box, no
+     fake checkerboard) and follows your theme colour.
+   - Press Space / ↑ or tap to start & jump.
+   - Hit a tech-stack cactus and it's game over.
+   ===================================================== */
+const PX = 3; // size of one "pixel"
+const DINO_COLS = 18;
+const BODY = [
+  "..........######..",
+  ".........########.",
+  ".........##.#####.",
+  ".........########.",
+  ".........########.",
+  ".........#####....",
+  "#.......######....",
+  "#......#######.#..",
+  "##....#########.#.",
+  "###..###########..",
+  ".###############..",
+  "..#############...",
+  "...###########....",
+  "....#########.....",
+];
+const LEGS_A = ["....###..###.....", "....##....###....", "....#.....##....."];
+const LEGS_B = ["....###..###.....", "....###...##.....", "....##....#......"];
+const LEGS_AIR = [
+  "....###..###.....",
+  "....##...##......",
+  "....##...##......",
+];
+
+function DinoSprite({ legs }: { legs: string[] }) {
+  const rows = [...BODY, ...legs];
+  return (
+    <svg
+      width={DINO_COLS * PX}
+      height={rows.length * PX}
+      viewBox={`0 0 ${DINO_COLS} ${rows.length}`}
+      shapeRendering="crispEdges"
+      className="text-fg"
+      fill="currentColor"
+      aria-hidden
+    >
+      {rows.flatMap((row, y) =>
+        row
+          .padEnd(DINO_COLS, ".")
+          .split("")
+          .map((c, x) =>
+            c === "#" ? (
+              <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} />
+            ) : null,
+          ),
+      )}
+    </svg>
+  );
+}
+
+function Cactus() {
+  return (
+    <svg
+      width="18"
+      height="28"
+      viewBox="0 0 9 14"
+      shapeRendering="crispEdges"
+      className="text-fg"
+      fill="currentColor"
+      aria-hidden
+    >
+      <rect x="3" y="0" width="3" height="14" />
+      <rect x="0" y="4" width="2" height="5" />
+      <rect x="0" y="8" width="3" height="2" />
+      <rect x="7" y="2" width="2" height="5" />
+      <rect x="6" y="6" width="3" height="2" />
+    </svg>
+  );
+}
+
+type Obstacle = { id: number; x: number; label: string };
+type Status = "idle" | "running" | "over";
+
+const GROUND = 14; // px above the bottom edge
+const DINO_W = DINO_COLS * PX;
+const CACTUS_W = 18;
+const CACTUS_H = 28;
+const JUMP_V = 9.2;
+const GRAVITY = 0.52;
+
+function DinoGame() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [score, setScore] = useState(0);
+  const [hi, setHi] = useState(0);
+  const [height, setHeight] = useState(0);
+  const [frame, setFrame] = useState(0);
+  const [obstacles, setObstacles] = useState<Obstacle[]>([]);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<Status>("idle");
+  const visibleRef = useRef(true);
+  const heightRef = useRef(0);
+  const velRef = useRef(0);
+  const obsRef = useRef<Obstacle[]>([]);
+  const idRef = useRef(0);
+  const stackRef = useRef(0);
+  const distRef = useRef(0);
+  const gapRef = useRef(500);
+  const hiRef = useRef(0);
+
+  const dinoX = () => (window.innerWidth < 768 ? 28 : 120);
+
+  const jump = () => {
+    if (heightRef.current === 0) velRef.current = JUMP_V;
+  };
+
+  const start = () => {
+    obsRef.current = [];
+    heightRef.current = 0;
+    velRef.current = 0;
+    distRef.current = 0;
+    gapRef.current = 520;
+    statusRef.current = "running";
+    setStatus("running");
+    setScore(0);
+    setObstacles([]);
+    jump();
+  };
+
+  const action = () => {
+    if (statusRef.current === "running") jump();
+    else start();
+  };
+
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem("dino-hi") || 0);
+      hiRef.current = saved;
+      setHi(saved);
+    } catch {}
+
+    const io = new IntersectionObserver(
+      ([e]) => (visibleRef.current = e.isIntersecting),
+      { threshold: 0.2 },
+    );
+    if (rootRef.current) io.observe(rootRef.current);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== "Space" && e.code !== "ArrowUp") return;
+      const t = e.target as HTMLElement | null;
+      if (
+        t &&
+        (t.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(t.tagName))
+      )
+        return;
+      if (!visibleRef.current) return;
+      e.preventDefault();
+      action();
+    };
+    window.addEventListener("keydown", onKey);
+
+    let raf = 0;
+    let last = performance.now();
+
+    const loop = (now: number) => {
+      const dt = Math.min(32, now - last);
+      last = now;
+      raf = requestAnimationFrame(loop);
+
+      if (statusRef.current !== "running" || !visibleRef.current) return;
+
+      const k = dt / 16.67;
+      const speed = (4.6 + Math.min(3.2, distRef.current / 4000)) * k;
+      distRef.current += speed;
+
+      // jump physics
+      if (heightRef.current > 0 || velRef.current !== 0) {
+        heightRef.current += velRef.current * k;
+        velRef.current -= GRAVITY * k;
+        if (heightRef.current <= 0) {
+          heightRef.current = 0;
+          velRef.current = 0;
+        }
+      }
+
+      // move + spawn obstacles
+      let obs = obsRef.current
+        .map((o) => ({ ...o, x: o.x - speed }))
+        .filter((o) => o.x > -120);
+
+      gapRef.current -= speed;
+      if (gapRef.current <= 0) {
+        gapRef.current = 380 + Math.random() * 360;
+        obs.push({
+          id: idRef.current++,
+          x: window.innerWidth + 20,
+          label: STACK[stackRef.current++ % STACK.length],
+        });
+      }
+      obsRef.current = obs;
+
+      // collision (slightly forgiving hitbox)
+      const dx = dinoX();
+      const hit = obs.some(
+        (o) =>
+          o.x < dx + DINO_W - 10 &&
+          o.x + CACTUS_W > dx + 12 &&
+          heightRef.current < CACTUS_H - 6,
+      );
+
+      const s = Math.floor(distRef.current / 10);
+      if (hit) {
+        statusRef.current = "over";
+        setStatus("over");
+        if (s > hiRef.current) {
+          hiRef.current = s;
+          setHi(s);
+          try {
+            localStorage.setItem("dino-hi", String(s));
+          } catch {}
+        }
+      }
+
+      setScore(s);
+      setHeight(heightRef.current);
+      setFrame(Math.floor(distRef.current / 28) % 2);
+      setObstacles([...obs]);
+    };
+    raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const legs =
+    height > 0 || status !== "running" ? LEGS_AIR : frame ? LEGS_B : LEGS_A;
+  const pad = (n: number) => String(n).padStart(5, "0");
+
+  return (
+    <div
+      ref={rootRef}
+      onPointerDown={action}
+      className="absolute inset-x-0 bottom-0 z-10 h-[120px] cursor-pointer select-none"
+    >
+      {/* score / hint */}
+      <div className="absolute right-4 top-2 flex items-center gap-4 font-mono text-[11px] tracking-widest text-muted md:right-6">
+        {status === "idle" && <span>Press space or tap to play</span>}
+        {status === "over" && (
+          <span className="text-fg">Game over · tap to retry</span>
+        )}
+        {hi > 0 && <span>HI {pad(hi)}</span>}
+        <span className="text-fg">{pad(score)}</span>
+      </div>
+
+      {/* dino */}
+      <div
+        className="absolute will-change-transform"
+        style={{
+          left: "var(--dino-x, 28px)",
+          bottom: GROUND,
+          transform: `translateY(${-height}px)`,
+        }}
+      >
+        <style>{`@media (min-width:768px){ :root{ --dino-x:120px } }`}</style>
+        <DinoSprite legs={legs} />
+      </div>
+
+      {/* tech-stack cacti */}
+      {obstacles.map((o) => (
+        <div
+          key={o.id}
+          className="absolute flex flex-col items-center"
+          style={{ left: o.x, bottom: GROUND }}
+        >
+          <span className="mb-1.5 whitespace-nowrap font-mono text-[11px] font-bold text-fg">
+            {o.label}
+          </span>
+          <Cactus />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function HeroMotion() {
   const role = useTyping(ROLES);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   return (
-    <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-bg">
-      {/* background: grid + soft white halo */}
-      <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-      <div
-        className="pointer-events-none absolute -z-10 aspect-square w-[900px] max-w-[160vw] rounded-full right-[-15%] top-[5%]"
-        style={{
-          background: "radial-gradient(circle, var(--halo), transparent 65%)",
-        }}
-      />
-
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 pb-20 pt-28 md:px-6 lg:grid-cols-[1.25fr_1fr]">
+    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-bg">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-16 px-5 pb-32 pt-28 md:px-6 lg:grid-cols-[1.25fr_1fr]">
         {/* ===== TEXT ===== */}
         <div className="min-w-0">
           <motion.div
             {...fadeUp(0.1)}
-            className="glass inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full px-4 py-2 text-sm text-fg"
+            className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line bg-surface px-4 py-2 text-sm text-fg"
           >
             <span className="inline-flex items-center gap-2 font-medium">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -113,7 +390,7 @@ export default function HeroMotion() {
 
           <motion.div
             {...fadeUp(0.3)}
-            className="card mt-6 inline-flex min-h-14 max-w-full items-center rounded-2xl px-5 font-mono text-sm md:text-lg"
+            className="mt-6 flex min-h-8 items-center font-mono text-sm md:text-lg"
           >
             <span className="text-muted" aria-hidden>
               &gt;_&nbsp;&nbsp;role =&nbsp;
@@ -140,26 +417,18 @@ export default function HeroMotion() {
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className="card cursor-pointer rounded-2xl px-7 py-3.5 font-semibold text-fg transition hover:-translate-y-0.5"
+              className="cursor-pointer rounded-2xl border border-line bg-surface px-7 py-3.5 font-semibold text-fg transition hover:-translate-y-0.5"
             >
               Get in touch
             </button>
           </motion.div>
 
-          <motion.ul
+          <motion.p
             {...fadeUp(0.6)}
-            className="mt-8 flex max-w-2xl flex-wrap items-center gap-2"
+            className="mt-8 max-w-2xl text-sm text-muted"
           >
-            <li className="mr-1 text-sm text-muted">Daily stack</li>
-            {STACK.map((s) => (
-              <li
-                key={s}
-                className="rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-fg"
-              >
-                {s}
-              </li>
-            ))}
-          </motion.ul>
+            Daily stack — {STACK.join(" · ")}
+          </motion.p>
 
           <motion.dl
             {...fadeUp(0.7)}
@@ -183,49 +452,23 @@ export default function HeroMotion() {
           {...fadeUp(0.35)}
           className="relative mx-auto w-full max-w-[400px] lg:mr-0"
         >
-          <div className="card rounded-[2rem] p-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-surface-2">
-              <Image
-                src={PHOTO}
-                alt={FULL_NAME}
-                fill
-                priority
-                sizes="(min-width:1024px) 400px, 90vw"
-                className={`object-cover object-top transition duration-500 ${
-                  BLACK_AND_WHITE_PHOTO ? "grayscale hover:grayscale-0" : ""
-                }`}
-              />
-            </div>
-          </div>
-
-          {/* code window */}
-          <div className="card relative z-10 -mt-14 ml-4 mr-4 overflow-hidden rounded-2xl sm:-ml-12 sm:mr-10">
-            <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-fg/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-fg/40" />
-              <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
-              <span className="ml-3 font-mono text-xs text-muted">
-                developer.ts
-              </span>
-            </div>
-            <pre className="overflow-x-auto px-4 py-3 font-mono text-xs leading-6 text-muted">
-              <code>
-                <span className="font-bold text-fg">const</span> dev = {"{"}
-                {"\n"} name:{" "}
-                <span className="text-fg">&quot;{FULL_NAME}&quot;</span>,{"\n"}{" "}
-                role:{" "}
-                <span className="text-fg">&quot;Full Stack Engineer&quot;</span>
-                ,{"\n"} stack:{" "}
-                <span className="text-fg">
-                  [&quot;React&quot;, &quot;NestJS&quot;]
-                </span>
-                {"\n"}
-                {"};"}
-              </code>
-            </pre>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface-2">
+            <Image
+              src={PHOTO}
+              alt={FULL_NAME}
+              fill
+              priority
+              sizes="(min-width:1024px) 400px, 90vw"
+              className={`object-cover object-top transition duration-500 ${
+                BLACK_AND_WHITE_PHOTO ? "grayscale hover:grayscale-0" : ""
+              }`}
+            />
           </div>
         </motion.div>
       </div>
+
+      {/* Dino game: absolute overlay, doesn't affect layout */}
+      <DinoGame />
 
       <EnquiryDialog
         open={enquiryOpen}
