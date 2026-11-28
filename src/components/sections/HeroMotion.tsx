@@ -467,7 +467,6 @@ export default function HeroMotion() {
         </motion.div>
       </div>
 
-      {/* Dino game: absolute overlay, doesn't affect layout */}
       <DinoGame />
 
       <EnquiryDialog
