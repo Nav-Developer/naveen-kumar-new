@@ -48,7 +48,7 @@ Experience: 2+ years building
 Location: India, works remotely
 Status: Open to opportunities
 Tagline: Building digital products. Creating content. Living performance.
-Skills: React, TypeScript, Next.js, NestJS, MongoDB, Node.js, Tailwind
+Skills: React, Next.js, TypeScript, NestJS, Node.js, MongoDB, SQL, Supabase, Razorpay, Sanity, Tailwind, Material UI, GSAP, Framer Motion, SEO, AI Chatbot Building, n8n Automation, Technical Blog Writing, npm Library Development, Vercel, VS Code, Cursor, Antigravity, Claude, ChatGPT, Gemini, Grok, Arena AI, Ollama
 Email: naveendeveloper07@gmail.com
 
 Libraries & Open Source:
@@ -75,7 +75,7 @@ Digital Invitation ($4+), Web Development ($5+), Video Editing ($3+), Full Stack
 // Location: India, works remotely
 // Status: Open to opportunities
 // Tagline: Building digital products. Creating content. Living performance.
-// Skills: React, TypeScript, Next.js, NestJS, MongoDB, Node.js, Tailwind
+// Skills: React, Next.js, TypeScript, NestJS, Node.js, MongoDB, SQL, Supabase, Razorpay, Sanity, Tailwind, Material UI, GSAP, Framer Motion, SEO, AI Chatbot Building, n8n Automation, Technical Blog Writing, npm Library Development, Vercel, VS Code, Cursor, Antigravity, Claude, ChatGPT, Gemini, Grok, Arena AI, Ollama
 // Email: naveendeveloper07@gmail.com
 
 // Projects:

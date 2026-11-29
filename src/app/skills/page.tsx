@@ -7,9 +7,17 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Skills & Tech Stack",
   description:
-    "Technical arsenal of Naveen Kumar: React, TypeScript, Next.js, NestJS, Node.js, MongoDB, Tailwind CSS, Material UI, GSAP, Framer Motion, and AI-assisted workflows.",
+    "Technical arsenal of Naveen Kumar: React, Next.js, TypeScript, NestJS, Node.js, MongoDB, SQL, Supabase, Razorpay, SEO, AI Chatbot Building, n8n Automation, npm libraries, Tailwind CSS, GSAP, Vercel, Cursor, VS Code, Antigravity, Grok, Claude, and Gemini.",
   path: "/skills",
-  keywords: ["React TypeScript skills", "NestJS MongoDB stack", "GSAP Framer Motion"],
+  keywords: [
+    "React Next.js TypeScript",
+    "NestJS MongoDB SQL Supabase",
+    "Razorpay integration",
+    "AI Chatbot Building",
+    "n8n Automation",
+    "Technical SEO",
+    "npm Library Development",
+  ],
 });
 
 export default function Page() {
