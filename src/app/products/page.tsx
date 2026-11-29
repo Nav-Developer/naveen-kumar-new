@@ -1,5 +1,9 @@
 import { ProductPage } from "@/components/ui/ProductPage";
 
-<section>
-  <ProductPage />
-</section>;
+export default function Page() {
+  return (
+    <section>
+      <ProductPage />
+    </section>
+  );
+}
