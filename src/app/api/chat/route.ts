@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { BOT_KNOWLEDGE } from "@/data/botKnowledge";
+import { getSiteContent } from "@/lib/siteContent";
 
 const MODEL = process.env.GROQ_MODEL ?? "openai/gpt-oss-20b";
 
@@ -20,6 +21,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ reply: "Say something 🙂" });
     }
 
+    const origin = new URL(req.url).origin;
+    const siteText = await getSiteContent(origin);
+    const knowledge = `${BOT_KNOWLEDGE}\nWEBSITE CONTENT\n${siteText}`;
+
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -31,7 +36,7 @@ export async function POST(req: Request) {
         temperature: 0.4,
         max_tokens: 1000,
         messages: [
-          { role: "system", content: BOT_KNOWLEDGE },
+          { role: "system", content: knowledge },
           { role: "user", content: text },
         ],
       }),

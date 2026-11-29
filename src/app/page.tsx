@@ -4,6 +4,7 @@ import AboutPage from "@/components/ui/AboutPage";
 import { BlogsSection } from "@/components/ui/BlogsSection";
 import ClientsSection from "@/components/ui/ClientSection";
 import ExperiencePage from "@/components/ui/ExperiencePage";
+import ProductPage from "@/components/ui/ProductPage";
 import { ProjectPage } from "@/components/ui/ProjectPage";
 import ServicesPage from "@/components/ui/ServicesPage";
 import SkillsPage from "@/components/ui/SkillsPage";
@@ -25,6 +26,10 @@ export default function Home() {
 
       <section id="experience">
         <ExperiencePage />
+      </section>
+
+      <section id="products">
+        <ProductPage />
       </section>
 
       <section id="projects">

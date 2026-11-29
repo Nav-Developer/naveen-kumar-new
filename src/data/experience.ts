@@ -43,10 +43,10 @@ export const experience: ExperienceData = {
     {
       id: "sri-murugan-cafe",
       role: "Freelance Web Developer",
-      company: "Sri Murugan Cafe",
+      company: "Freelance",
       period: "December 2024",
       points: [
-        "Built a fully responsive website for Sri Murugan Cafe using HTML, CSS, JavaScript, and React.",
+        "Built a fully responsive website for Some Cafe , Hotel  using HTML, CSS, JavaScript, and React.",
         "Optimized site performance and SEO, with direct client collaboration on design.",
       ],
       tech: ["React", "JavaScript", "HTML", "CSS"],
