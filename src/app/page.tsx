@@ -4,16 +4,31 @@ import AboutPage from "@/components/ui/AboutPage";
 import { BlogsSection } from "@/components/ui/BlogsSection";
 import ClientsSection from "@/components/ui/ClientSection";
 import ExperiencePage from "@/components/ui/ExperiencePage";
+import LibraryPage from "@/components/ui/LibraryPage";
 import ProductPage from "@/components/ui/ProductPage";
 import { ProjectPage } from "@/components/ui/ProjectPage";
 import ServicesPage from "@/components/ui/ServicesPage";
 import SkillsPage from "@/components/ui/SkillsPage";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  buildLibraryJsonLd,
+  buildProductsJsonLd,
+  buildServicesCatalogJsonLd,
+} from "@/lib/seo";
 
 // import StoryScroll from "@/components/sections/StoryScroll";
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildServicesCatalogJsonLd(),
+          ...buildLibraryJsonLd(),
+          ...buildProductsJsonLd(),
+        ]}
+      />
+
       <HeroMotion />
 
       <section id="about">
@@ -30,6 +45,10 @@ export default function Home() {
 
       <section id="products">
         <ProductPage />
+      </section>
+
+      <section id="library">
+        <LibraryPage />
       </section>
 
       <section id="projects">

@@ -9,6 +9,7 @@ export type ProductItem = {
   tagline: string;
   desc: string;
   price: string;
+  del?: string;
   priceNote: string;
   features: string[];
   security: string[];
@@ -34,6 +35,7 @@ export const products: ProductsData = {
       tagline: "Digital Wedding Studio",
       desc: "Design your own royal wedding invitation. Pick a theme, add your details, pay and share your personal link.",
       price: "₹199",
+      del: "₹499",
       priceNote: "per invitation",
       features: [
         "Temple Royal and other luxury themes",

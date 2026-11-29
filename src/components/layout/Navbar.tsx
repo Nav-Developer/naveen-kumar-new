@@ -20,6 +20,7 @@ const links: NavLink[] = [
   { label: "Skills", href: "/#skills", section: "skills" },
   { label: "Experience", href: "/#experience", section: "experience" },
   { label: "Products", href: "/#products", section: "products" },
+  { label: "Library", href: "/#library", section: "library" },
   { label: "Projects", href: "/#projects", section: "projects" },
   { label: "Services", href: "/#services", section: "services" },
   { label: "Blogs", href: "/#blogs", section: "blogs" },
@@ -170,7 +171,7 @@ export function Nav() {
                   href={link.href}
                   onClick={(e) => handleClick(e, link)}
                   aria-current={active ? "page" : undefined}
-                  className={`relative block rounded-full px-3.5 py-2 font-medium transition-colors hover:text-fg ${
+                  className={`relative block whitespace-nowrap rounded-full px-2.5 py-2 font-medium transition-colors hover:text-fg xl:px-3.5 ${
                     active ? "text-fg" : "text-muted"
                   }`}
                 >

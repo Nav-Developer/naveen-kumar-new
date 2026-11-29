@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import UnderConstruction from "@/components/ui/PageUnderConstruction";
-import { Container, Typography } from "@mui/material";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact",
+  description:
+    "Get in touch with Naveen Kumar for freelance web development, React, NestJS API, landing page, or digital invitation projects.",
+  path: "/contact",
+  noIndex: true,
+});
 
 export default function Page() {
-  return (
-    <UnderConstruction />
-    // <Container sx={{ pt: 14, pb: 8 }}>
-    //   <Typography variant="h2">Contact</Typography>
-    // </Container>
-  );
+  return <UnderConstruction />;
 }

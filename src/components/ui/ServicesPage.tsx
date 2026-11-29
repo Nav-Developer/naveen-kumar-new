@@ -440,7 +440,6 @@ export default function ServicesPage() {
     <MotionBackground className="min-h-screen">
       <Container
         maxWidth="lg"
-        id="services"
         sx={{
           pt: 18,
           pb: 10,

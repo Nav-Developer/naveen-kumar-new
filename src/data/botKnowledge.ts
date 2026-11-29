@@ -51,8 +51,11 @@ Tagline: Building digital products. Creating content. Living performance.
 Skills: React, TypeScript, Next.js, NestJS, MongoDB, Node.js, Tailwind
 Email: naveendeveloper07@gmail.com
 
-Projects:
-1. nk-chatbot: a React chatbot widget library published on npm, with themes, ready-made replies and API support. Demo: https://custom-chatbot-mocha.vercel.app
+Libraries & Open Source:
+1. nk-chatbot (v0.1.1): a drop-in, customizable React chatbot widget library published on npm (npm install nk-chatbot), with themes, predefined replies, HTTP API adapter, draggable placement, and headless useChat hook. Demo: https://custom-chatbot-mocha.vercel.app
+
+Services:
+Digital Invitation ($4+), Web Development ($5+), Video Editing ($3+), Full Stack Development ($10+), React Development ($5+), API Development ($5+), UI Development ($5+), Portfolio Websites ($1+), Landing Pages ($4+).
 `;
 
 // export const BOT_KNOWLEDGE = `

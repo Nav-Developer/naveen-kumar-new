@@ -11,7 +11,7 @@ const MotionBox = motion.create(Box);
 export default function ExperiencePage() {
   return (
     <MotionBackground className="min-h-screen">
-      <Container maxWidth="md" sx={{ pt: 20, pb: 10 }} id="experience">
+      <Container maxWidth="md" sx={{ pt: 20, pb: 10 }}>
         {/* Heading */}
         <Box sx={{ textAlign: "center", mb: 8 }}>
           <Chip

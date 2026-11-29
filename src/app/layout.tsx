@@ -5,6 +5,12 @@ import ThemeRegistry from "@/theme/ThemeRegistry";
 // import IntroSplash from "@/components/animations/IntroSplash";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  buildPersonJsonLd,
+  buildWebsiteJsonLd,
+  defaultMetadata,
+} from "@/lib/seo";
 import "./globals.css";
 // import StickyCTA from "@/components/layout/StickyCTA";
 import { Analytics } from "@vercel/analytics/next";
@@ -18,13 +24,7 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://naveenkumar.site"),
-  title: "Naveen Kumar | Freelance Full Stack Developer in Coimbatore, India",
-  description:
-    "Freelance full stack developer in Coimbatore. React, NestJS, MongoDB, landing pages, portfolio websites, digital invitations and video editing.",
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({
   children,
@@ -38,6 +38,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <JsonLd data={[buildPersonJsonLd(), buildWebsiteJsonLd()]} />
         {/* applies the saved theme before paint, so there is no flash */}
         <InitColorSchemeScript attribute="class" defaultMode="dark" />
         <ThemeRegistry>

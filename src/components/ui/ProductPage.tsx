@@ -36,6 +36,7 @@ export function ProductPage() {
                   <p className="mt-6 flex items-baseline gap-2">
                     <span className="text-5xl font-bold text-fg">
                       {p.price}
+                      <del>{p.del}</del>
                     </span>
                     <span className="text-sm text-muted">{p.priceNote}</span>
                   </p>
