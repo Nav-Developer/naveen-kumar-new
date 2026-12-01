@@ -29,15 +29,15 @@ export const clients: {
   items: [
     {
       id: "c1",
-      name: "B8C Dance Company",
-      logo: assets.clients.b8c_logo,
-      url: "https://b8cdancecompany.in",
+      name: "Sri devi vilas mittai kadai",
+      logo: assets.clients.sri_devi_vilas_logo,
+      url: "https://www.sridevivilasmittaikadai.com/",
     },
     {
       id: "c2",
-      name: "Sri devi vilas mittai kadai",
-      logo: assets.clients.sri_devi_vilas_logo,
-      url: "https://sri-devi-vilas-mittai-kadai-xnpg.vercel.app/",
+      name: "LT-Hotel",
+      logo: assets.clients.Lthotellogo,
+      url: "https://lt-hotel.vercel.app/",
     },
   ],
 };

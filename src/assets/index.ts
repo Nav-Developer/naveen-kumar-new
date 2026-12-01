@@ -16,6 +16,8 @@ import sri_devi_vilas_logo from "./Images/sri-devi-vilas-logo.png";
 import SDVMK from "./Images/SDVMK.png";
 import chatbot from "./Icon/chatbot.png";
 import lthotel from "./Images/lthotel.png";
+import blog2 from "./Images/blog2.png";
+import Lthotellogo from "./Images/Lthotellogo.png";
 
 const assets = {
   images: {
@@ -34,9 +36,10 @@ const assets = {
     blog1: blog1,
     SDVMK,
     lthotel,
+    blog2,
   },
   clients: {
-    b8c_logo,
+    Lthotellogo,
     sri_devi_vilas_logo,
   },
   icon: {

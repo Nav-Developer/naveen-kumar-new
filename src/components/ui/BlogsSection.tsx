@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Box, Container, Typography, Button } from "@mui/material";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -383,12 +384,13 @@ function PostCard({ post, index }: { post: Post; index: number }) {
 // BLOGS SECTION
 // ---------------------------------------------
 
-export function BlogsSection() {
+export function BlogsSection({ showAll = true }: { showAll?: boolean }) {
   // newest first
   const posts = [...blogs.items].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
   const [featured, ...rest] = posts;
+  const visibleRest = showAll ? rest : [];
 
   return (
     <MotionBackground className="min-h-screen">
@@ -410,7 +412,7 @@ export function BlogsSection() {
         <Box sx={{ display: "grid", gap: 2.5 }}>
           {featured && <FeaturedPost post={featured} />}
 
-          {rest.length > 0 && (
+          {visibleRest.length > 0 && (
             <Box
               sx={{
                 display: "grid",
@@ -422,14 +424,45 @@ export function BlogsSection() {
                 gap: 2.5,
               }}
             >
-              {rest.map((post, i) => (
+              {visibleRest.map((post, i) => (
                 <PostCard key={post.id} post={post} index={i} />
               ))}
             </Box>
           )}
         </Box>
 
-        <Box sx={{ display: "flex", justifyContent: "center" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: 2,
+          }}
+        >
+          {!showAll && rest.length > 0 && (
+            <Button
+              component={Link}
+              href="/blog"
+              variant="contained"
+              endIcon={<ArrowOutwardIcon sx={{ fontSize: 16 }} />}
+              sx={{
+                borderRadius: 999,
+                textTransform: "none",
+                px: 3,
+                py: 1,
+                bgcolor: "var(--fg)",
+                color: "var(--bg)",
+                boxShadow: "var(--btn-glow)",
+                "&:hover": {
+                  bgcolor: "var(--fg)",
+                  opacity: 0.85,
+                },
+              }}
+            >
+              View all posts ({posts.length})
+            </Button>
+          )}
+
           <Button
             component="a"
             href={blogs.mediumProfile}

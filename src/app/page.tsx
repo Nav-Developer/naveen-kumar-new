@@ -62,7 +62,7 @@ export default function Home() {
       </section>
 
       <section id="blogs">
-        <BlogsSection />
+        <BlogsSection showAll={false} />
       </section>
 
       <Chatbot />

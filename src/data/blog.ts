@@ -19,16 +19,17 @@ export const blogs = {
       tags: ["n8n", "gmail n8n automation", "workflow automation"],
       image: assets.images.blog1,
     },
-    // {
-    //   id: "blog-2",
-    //   title: "Your second Medium post title",
-    //   description:
-    //     "Another short summary that makes people curious enough to click.",
-    //   url: "https://medium.com/@your-username/your-second-post",
-    //   date: "2026-11-02",
-    //   readTime: "7 min read",
-    //   tags: ["UI", "MUI"],
-    //   image: "",
-    // },
+    {
+      id: "blog-2",
+      title:
+        "I Built a React Chatbot Widget and Published It to npm: Here’s Everything I Learned",
+      description:
+        "From a half-built idea to npm install nk-chatbot, explained for beginners — covering architecture, component API design, CSS-variable theming, local-first vs api-first modes, testing locally, and publishing to npm.",
+      url: "https://medium.com/@naveendeveloper07/i-built-a-react-chatbot-widget-and-published-it-to-npm-heres-everything-i-learned-0866b61f56cf",
+      date: "2026-12-01",
+      readTime: "13 min read",
+      tags: ["React", "npm", "nk-chatbot", "TypeScript"],
+      image: assets.images.blog2,
+    },
   ],
 };

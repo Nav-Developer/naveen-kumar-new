@@ -39,7 +39,7 @@ export const projects: ProjectsData = {
       tags: ["Next.js", "MUI", "Tailwind", "GSAP", "Sanity"],
       image: assets.images.SDVMK,
       github: "https://github.com/Nav-Developer/",
-      live: "https://sri-devi-vilas-mittai-kadai-xnpg.vercel.app/",
+      live: "https://www.sridevivilasmittaikadai.com/",
     },
 
     {
