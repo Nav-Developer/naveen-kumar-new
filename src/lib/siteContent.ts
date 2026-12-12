@@ -4,6 +4,7 @@ const PAGES = [
   "/skills",
   "/experience",
   "/products",
+  "/templates",
   "/library",
   "/projects",
   "/services",

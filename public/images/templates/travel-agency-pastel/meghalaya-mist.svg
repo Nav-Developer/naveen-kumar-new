@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="meghSky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7D9F2"/>
+      <stop offset="55%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#C8CAEF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#meghSky)"/>
+  <path d="M0 320 C240 270 430 330 660 285 C890 240 1050 285 1200 260 L1200 800 L0 800 Z" fill="#4E5280" fill-opacity="0.72"/>
+  <path d="M0 445 C290 390 540 465 820 410 C1000 375 1110 410 1200 395 L1200 800 L0 800 Z" fill="#2A2D45"/>
+  <rect x="520" y="395" width="24" height="310" rx="12" fill="#E4E5F7" fill-opacity="0.75"/>
+  <rect x="562" y="405" width="14" height="295" rx="7" fill="#FFFFFF" fill-opacity="0.62"/>
+  <path d="M180 620 C380 510 820 510 1020 620" stroke="#C8CAEF" stroke-width="14" stroke-linecap="round"/>
+  <path d="M180 620 C380 545 820 545 1020 620" stroke="#17181C" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="600" cy="725" rx="340" ry="38" fill="#5B5EA6" fill-opacity="0.38"/>
+</svg>

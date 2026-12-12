@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="gangaSky" x1="0" y1="0" x2="800" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1633"/>
+      <stop offset="55%" stop-color="#C0267E" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gangaSky)"/>
+  <!-- Himalayan foothills -->
+  <path d="M0 245 L165 145 L310 220 L495 120 L660 210 L800 160 L800 320 L0 320 Z" fill="#120E1F" opacity="0.72"/>
+  <path d="M0 275 L210 190 L420 265 L610 185 L800 250 L800 340 L0 340 Z" fill="#1E1633" opacity="0.85"/>
+  <!-- Sacred Ganga river -->
+  <rect x="0" y="320" width="800" height="180" fill="#0284C7" opacity="0.78"/>
+  <path d="M40 360 Q220 345 400 365 T760 355" stroke="#FAF4EC" stroke-width="2" stroke-opacity="0.45"/>
+  <path d="M90 405 Q280 390 470 412 T790 400" stroke="#FACC15" stroke-width="2.5" stroke-opacity="0.6"/>
+  <!-- Stone Ghat steps -->
+  <rect x="0" y="295" width="330" height="28" fill="#FDF8F2" opacity="0.9"/>
+  <rect x="0" y="323" width="290" height="26" fill="#F6ECE0" opacity="0.9"/>
+  <rect x="0" y="349" width="250" height="24" fill="#EA580C" opacity="0.85"/>
+  <!-- Floating Leaf Diyas -->
+  <g fill="#FACC15">
+    <ellipse cx="420" cy="390" rx="14" ry="5" fill="#EA580C"/>
+    <circle cx="420" cy="382" r="4"/>
+    <ellipse cx="520" cy="430" rx="16" ry="5" fill="#C0267E"/>
+    <circle cx="520" cy="422" r="4.5"/>
+    <ellipse cx="640" cy="378" rx="12" ry="4" fill="#EA580C"/>
+    <circle cx="640" cy="371" r="3.5"/>
+    <ellipse cx="340" cy="446" rx="14" ry="5" fill="#C0267E"/>
+    <circle cx="340" cy="438" r="4"/>
+  </g>
+  <!-- Temple Mandala Halo -->
+  <circle cx="560" cy="195" r="48" stroke="#FACC15" stroke-width="2" stroke-dasharray="6 6" opacity="0.75"/>
+  <circle cx="560" cy="195" r="26" fill="#FACC15" opacity="0.85"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="konkanSky" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#konkanSky)"/>
+  <circle cx="240" cy="215" r="64" fill="#EA580C"/>
+  <circle cx="240" cy="215" r="90" stroke="#FACC15" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Arabian Sea -->
+  <rect x="0" y="295" width="800" height="205" fill="#0284C7"/>
+  <path d="M0 335 Q180 322 360 338 T720 332 T800 340" stroke="#FAF4EC" stroke-width="2.5" stroke-opacity="0.55"/>
+  <path d="M0 380 Q210 368 420 385 T800 378" stroke="#FACC15" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Laterite Cliff & Shala -->
+  <path d="M430 500 L470 315 L550 285 L800 285 L800 500 Z" fill="#C2410C"/>
+  <rect x="520" y="210" width="220" height="75" fill="#FDF8F2"/>
+  <path d="M495 210 L630 155 L765 210 Z" fill="#C0267E"/>
+  <rect x="550" y="228" width="44" height="57" rx="22" fill="#1E1633"/>
+  <rect x="615" y="228" width="44" height="57" rx="22" fill="#1E1633"/>
+  <rect x="680" y="228" width="44" height="57" rx="22" fill="#1E1633"/>
+  <!-- Coconut palms silhouettes -->
+  <path d="M485 285 Q470 225 452 190" stroke="#1E1633" stroke-width="6" stroke-linecap="round"/>
+  <path d="M452 190 Q420 175 402 198 M452 190 Q435 155 462 150 M452 190 Q482 170 494 195" stroke="#1E1633" stroke-width="4" stroke-linecap="round"/>
+</svg>

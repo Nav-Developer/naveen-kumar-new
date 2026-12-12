@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="ladSky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22253A"/>
+      <stop offset="52%" stop-color="#5B5EA6" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#E4E5F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#ladSky)"/>
+  <circle cx="600" cy="240" r="95" fill="#F7F6F2" fill-opacity="0.88"/>
+  <path d="M0 490 L190 340 L370 430 L560 280 L760 440 L980 315 L1200 460 L1200 800 L0 800 Z" fill="#1E2133"/>
+  <path d="M0 545 C320 520 660 565 1200 535 L1200 800 L0 800 Z" fill="#C8CAEF" fill-opacity="0.52"/>
+  <path d="M120 640 C410 610 780 665 1090 630" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M220 710 C490 688 740 730 980 705" stroke="#1E2133" stroke-opacity="0.3" stroke-width="2"/>
+</svg>

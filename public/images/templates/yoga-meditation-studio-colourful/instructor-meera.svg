@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" fill="none">
+  <rect width="360" height="420" rx="28" fill="#E0F2FE"/>
+  <circle cx="180" cy="148" r="104" fill="#0284C7" opacity="0.16"/>
+  <circle cx="180" cy="148" r="78" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 6"/>
+  <!-- Stylized geometric portrait -->
+  <circle cx="180" cy="120" r="24" fill="#1E1633"/>
+  <circle cx="180" cy="154" r="44" fill="#DE9572"/>
+  <path d="M138 142 C152 114 208 114 222 142 C202 128 158 128 138 142 Z" fill="#1E1633"/>
+  <circle cx="180" cy="137" r="3" fill="#0284C7"/>
+  <path d="M166 172 Q180 181 194 172" stroke="#1E1633" stroke-width="3" stroke-linecap="round"/>
+  <!-- Peacock Teal Handloom Wrap -->
+  <path d="M72 420 C76 286 122 246 180 246 C238 246 284 286 288 420 Z" fill="#0284C7"/>
+  <path d="M135 248 L180 315 L225 248" fill="#FAF4EC"/>
+  <path d="M108 320 Q180 365 252 320" stroke="#EA580C" stroke-width="7" stroke-linecap="round"/>
+</svg>

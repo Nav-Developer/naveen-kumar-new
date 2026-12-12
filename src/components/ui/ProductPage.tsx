@@ -6,6 +6,7 @@ import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import MotionBackground from "./MotionBackground";
 import { products } from "@/data/product";
+import TemplatesSection from "./TemplatesSection";
 
 export function ProductPage() {
   return (
@@ -97,6 +98,9 @@ export function ProductPage() {
           ))}
         </div>
       </div>
+
+      {/* Website Templates sub-section under Products */}
+      <TemplatesSection showAll={false} embedded />
     </MotionBackground>
   );
 }

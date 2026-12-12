@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="coorgSky" x1="0" y1="0" x2="800" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="48%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="400" y1="70" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#coorgSky)"/>
+  <circle cx="580" cy="145" r="76" fill="url(#sunGlow)"/>
+  <circle cx="580" cy="145" r="46" fill="#EA580C" opacity="0.88"/>
+  <!-- Nilgiri misty ridges -->
+  <path d="M0 285 Q140 190 310 250 T640 215 T800 265 L800 500 L0 500 Z" fill="#0284C7" opacity="0.22"/>
+  <path d="M0 315 Q190 235 390 295 T800 270 L800 500 L0 500 Z" fill="#1E1633" opacity="0.18"/>
+  <path d="M0 345 Q220 290 450 335 T800 310 L800 500 L0 500 Z" fill="#1E1633" opacity="0.82"/>
+  <!-- Reflection Pool -->
+  <rect x="0" y="385" width="800" height="115" fill="#0284C7" opacity="0.26"/>
+  <ellipse cx="580" cy="435" rx="95" ry="12" fill="#EA580C" opacity="0.35"/>
+  <!-- Terracotta Retreat Pavilion -->
+  <path d="M120 220 L310 155 L500 220 Z" fill="#C2410C"/>
+  <path d="M135 220 L310 166 L485 220" stroke="#FACC15" stroke-width="4" fill="none"/>
+  <rect x="148" y="220" width="324" height="165" fill="#FDF8F2"/>
+  <!-- Three Archways -->
+  <path d="M174 385 V285 A36 36 0 0 1 246 285 V385 Z" fill="#1E1633"/>
+  <path d="M274 385 V285 A36 36 0 0 1 346 285 V385 Z" fill="#C0267E" opacity="0.86"/>
+  <path d="M374 385 V285 A36 36 0 0 1 446 285 V385 Z" fill="#1E1633"/>
+  <!-- Hanging brass lanterns -->
+  <line x1="210" y1="248" x2="210" y2="278" stroke="#CA8A04" stroke-width="2"/>
+  <circle cx="210" cy="283" r="6" fill="#FACC15"/>
+  <line x1="310" y1="248" x2="310" y2="278" stroke="#CA8A04" stroke-width="2"/>
+  <circle cx="310" cy="283" r="7" fill="#FACC15"/>
+  <line x1="410" y1="248" x2="410" y2="278" stroke="#CA8A04" stroke-width="2"/>
+  <circle cx="410" cy="283" r="6" fill="#FACC15"/>
+  <!-- Dhurrie mats on deck -->
+  <rect x="115" y="385" width="390" height="18" rx="3" fill="#EA580C"/>
+  <rect x="195" y="408" width="90" height="16" rx="3" fill="#C0267E"/>
+  <rect x="315" y="408" width="90" height="16" rx="3" fill="#0284C7"/>
+  <!-- Bougainvillea corner cluster -->
+  <circle cx="95" cy="335" r="24" fill="#C0267E" opacity="0.85"/>
+  <circle cx="118" cy="355" r="18" fill="#EA580C" opacity="0.85"/>
+  <circle cx="72" cy="360" r="16" fill="#C0267E" opacity="0.7"/>
+  <circle cx="685" cy="355" r="22" fill="#CA8A04" opacity="0.82"/>
+  <circle cx="715" cy="370" r="18" fill="#C0267E" opacity="0.85"/>
+</svg>

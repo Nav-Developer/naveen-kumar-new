@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import {
@@ -79,14 +79,11 @@ export default function EnquiryDialog({
   const [subject, setSubject] = useState(defaultSubject);
   const [description, setDescription] = useState(defaultMessage);
 
-  // Re-prefill every time the dialog opens (or the target item changes)
-  useEffect(() => {
-    if (open) {
-      setSubject(defaultSubject);
-      setDescription(defaultMessage);
-      setChannel(defaultChannel);
-    }
-  }, [open, defaultSubject, defaultMessage, defaultChannel]);
+  const resetFields = () => {
+    setSubject(defaultSubject);
+    setDescription(defaultMessage);
+    setChannel(defaultChannel);
+  };
 
   const canSend = subject.trim() !== "" && description.trim() !== "";
 
@@ -141,6 +138,9 @@ export default function EnquiryDialog({
       maxWidth="sm"
       scroll="paper"
       slotProps={{
+        transition: {
+          onEnter: resetFields,
+        },
         paper: {
           sx: {
             bgcolor: "var(--surface)",

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" fill="none">
+  <rect width="360" height="420" rx="28" fill="#FFF1E6"/>
+  <circle cx="180" cy="148" r="104" fill="#EA580C" opacity="0.16"/>
+  <circle cx="180" cy="148" r="78" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 6"/>
+  <!-- Stylized geometric portrait -->
+  <path d="M126 142 C126 96 234 96 234 142 V176 C234 214 126 214 126 176 Z" fill="#1E1633"/>
+  <circle cx="180" cy="152" r="44" fill="#D98A63"/>
+  <path d="M138 140 C150 112 210 112 222 140 C205 128 155 128 138 140 Z" fill="#1E1633"/>
+  <circle cx="180" cy="134" r="3.5" fill="#C0267E"/>
+  <path d="M164 170 Q180 180 196 170" stroke="#1E1633" stroke-width="3" stroke-linecap="round"/>
+  <!-- Handloom Kurta & Saffron Shawl -->
+  <path d="M72 420 C76 286 122 246 180 246 C238 246 284 286 288 420 Z" fill="#EA580C"/>
+  <path d="M138 250 L180 322 L222 250" fill="#FDF8F2"/>
+  <path d="M98 286 Q180 345 262 286" stroke="#FACC15" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+  <!-- Lotus motif -->
+  <path d="M180 344 Q194 362 180 380 Q166 362 180 344 Z" fill="#FAF4EC"/>
+</svg>

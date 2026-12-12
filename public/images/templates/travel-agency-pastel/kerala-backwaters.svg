@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="keralaSky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4E5F7"/>
+      <stop offset="52%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#D4D6EC"/>
+    </linearGradient>
+    <linearGradient id="water" x1="600" y1="450" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B5EA6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#222538"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#keralaSky)"/>
+  <circle cx="330" cy="285" r="96" fill="#C8CAEF" fill-opacity="0.72"/>
+  <path d="M0 445 C240 410 470 438 720 418 C940 400 1080 422 1200 435 L1200 485 L0 485 Z" fill="#3B3F5E" fill-opacity="0.7"/>
+  <rect y="470" width="1200" height="330" fill="url(#water)"/>
+  <path d="M160 650 C340 622 520 676 740 644 C930 616 1080 652 1200 638" stroke="#E4E5F7" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M80 715 C300 692 540 738 820 704 C990 684 1110 710 1200 700" stroke="#E4E5F7" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M470 535 L730 535 L702 572 L498 572 Z" fill="#17181C"/>
+  <path d="M510 502 C540 474 645 474 676 502 L688 535 L502 535 Z" fill="#F7F6F2"/>
+  <path d="M895 470 C898 370 922 295 968 235" stroke="#222538" stroke-width="8" stroke-linecap="round"/>
+  <path d="M968 235 C910 218 858 235 832 268" stroke="#222538" stroke-width="5" stroke-linecap="round"/>
+  <path d="M968 235 C1018 214 1068 232 1094 265" stroke="#222538" stroke-width="5" stroke-linecap="round"/>
+  <path d="M968 235 C948 182 910 156 870 154" stroke="#5B5EA6" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { services } from "@/data/service";
 import { libraries } from "@/data/library";
 import { products } from "@/data/product";
+import { templatesCatalog } from "@/data/templates";
 import { skills } from "@/data/skills";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/data/constant";
 
@@ -288,6 +289,26 @@ export function buildProductsJsonLd() {
       "@type": "Offer",
       url: product.url,
       price: product.price.replace(/[^\d.]/g, "") || "199",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+    },
+  }));
+}
+
+export function buildTemplatesJsonLd() {
+  return templatesCatalog.items.map((template) => ({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${SITE_URL}/templates#${template.slug}`,
+    name: template.name,
+    description: template.desc,
+    category: template.category,
+    url: template.liveUrl || `${SITE_URL}/templates#${template.slug}`,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/templates#${template.slug}`,
+      price: String(template.priceInr),
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },

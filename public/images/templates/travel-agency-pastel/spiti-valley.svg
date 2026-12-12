@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="spitiSky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9DCF4"/>
+      <stop offset="55%" stop-color="#EEECE7"/>
+      <stop offset="100%" stop-color="#C8CAEF"/>
+    </linearGradient>
+    <linearGradient id="spitiPeak" x1="200" y1="200" x2="1000" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B5EA6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#272A3E" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#spitiSky)"/>
+  <circle cx="910" cy="185" r="78" fill="#FFFFFF" fill-opacity="0.65"/>
+  <circle cx="910" cy="185" r="126" stroke="#5B5EA6" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M0 500 L220 310 L420 430 L660 220 L920 420 L1200 280 L1200 800 L0 800 Z" fill="url(#spitiPeak)"/>
+  <path d="M0 590 C280 520 510 610 780 530 C980 470 1100 515 1200 540 L1200 800 L0 800 Z" fill="#1F2233"/>
+  <path d="M470 432 L540 432 L540 470 L470 470 Z" fill="#F7F6F2"/>
+  <path d="M485 410 L525 410 L535 432 L475 432 Z" fill="#5B5EA6"/>
+  <path d="M498 446 H512 V470 H498 Z" fill="#1F2233"/>
+  <path d="M180 800 C360 720 580 710 740 650 C880 598 990 615 1200 665 L1200 800 Z" fill="#C8CAEF" fill-opacity="0.35"/>
+</svg>

@@ -35,9 +35,18 @@ export function Nav() {
   const isHome = pathname === "/";
 
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState("");
   const { setMode } = useColorScheme();
+  const open = menuPath === pathname;
+
+  const setOpen = (next: boolean | ((previous: boolean) => boolean)) => {
+    setMenuPath((prev) => {
+      const currentlyOpen = prev === pathname;
+      const shouldOpen = typeof next === "function" ? next(currentlyOpen) : next;
+      return shouldOpen ? pathname : null;
+    });
+  };
 
   const toggleTheme = () => {
     const isDark = document.documentElement.classList.contains("dark");
@@ -56,17 +65,9 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu whenever the route changes.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   // Scroll-spy: highlight the section currently crossing the middle of the screen.
   useEffect(() => {
-    if (!isHome) {
-      setActiveSection("");
-      return;
-    }
+    if (!isHome) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -123,7 +124,7 @@ export function Nav() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.2, duration: 0.5 }}
       className={`fixed left-1/2 top-3 z-50 -translate-x-1/2 transition-[width] duration-500 ${
-        scrolled ? "w-[min(1040px,94vw)]" : "w-[min(1200px,94vw)]"
+        scrolled ? "w-[min(1140px,95vw)]" : "w-[min(1240px,95vw)]"
       }`}
     >
       <nav
@@ -142,7 +143,7 @@ export function Nav() {
           <span className="btn-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold">
             NK
           </span>
-          <span className="hidden leading-tight sm:block">
+          <span className="hidden whitespace-nowrap leading-tight sm:block">
             <span className="block text-sm font-bold text-fg">
               Naveen Kumar
             </span>
@@ -171,7 +172,7 @@ export function Nav() {
                   href={link.href}
                   onClick={(e) => handleClick(e, link)}
                   aria-current={active ? "page" : undefined}
-                  className={`relative block whitespace-nowrap rounded-full px-2.5 py-2 font-medium transition-colors hover:text-fg xl:px-3.5 ${
+                  className={`relative block whitespace-nowrap rounded-full px-2.5 py-2 font-medium transition-colors hover:text-fg xl:px-3 ${
                     active ? "text-fg" : "text-muted"
                   }`}
                 >

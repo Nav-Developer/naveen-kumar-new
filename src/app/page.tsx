@@ -14,6 +14,7 @@ import {
   buildLibraryJsonLd,
   buildProductsJsonLd,
   buildServicesCatalogJsonLd,
+  buildTemplatesJsonLd,
 } from "@/lib/seo";
 
 // import StoryScroll from "@/components/sections/StoryScroll";
@@ -26,6 +27,7 @@ export default function Home() {
           buildServicesCatalogJsonLd(),
           ...buildLibraryJsonLd(),
           ...buildProductsJsonLd(),
+          ...buildTemplatesJsonLd(),
         ]}
       />
 

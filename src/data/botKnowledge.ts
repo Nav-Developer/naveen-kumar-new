@@ -56,6 +56,9 @@ Libraries & Open Source:
 
 Services:
 Digital Invitation ($4+), Web Development ($5+), Video Editing ($3+), Full Stack Development ($10+), React Development ($5+), API Development ($5+), UI Development ($5+), Portfolio Websites ($1+), Landing Pages ($4+).
+
+Website Templates Store (/templates):
+16 ready-to-launch Next.js + TypeScript + Tailwind CSS website templates (Dental Clinic, Cloud Kitchen, Fine Dining, Cinematic Restaurant, Homestay, Spa & Wellness, Salon & Beauty, Coaching Centre, Jewellery Store, Real Estate, Cafe & Bakery, Car Wash / Auto Garage, Gym & Fitness, Yoga Studio, Travel Agency, Photographer Portfolio) available for ₹49 each with live previews, Razorpay checkout, and instant ZIP download.
 `;
 
 // export const BOT_KNOWLEDGE = `

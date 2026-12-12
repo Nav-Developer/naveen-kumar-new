@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="udSky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4E5F7"/>
+      <stop offset="50%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#BFC2F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#udSky)"/>
+  <path d="M0 420 C240 350 480 410 740 360 C940 322 1090 365 1200 390 L1200 520 L0 520 Z" fill="#464A6D" fill-opacity="0.55"/>
+  <rect y="510" width="1200" height="290" fill="#2A2E45"/>
+  <path d="M350 510 V350 C350 315 385 290 425 290 C465 290 500 315 500 350 V510 H350 Z" fill="#F7F6F2"/>
+  <path d="M525 510 V315 C525 270 562 242 600 242 C638 242 675 270 675 315 V510 H525 Z" fill="#FFFFFF"/>
+  <path d="M700 510 V350 C700 315 735 290 775 290 C815 290 850 315 850 350 V510 H700 Z" fill="#F7F6F2"/>
+  <path d="M565 510 V390 C565 366 580 350 600 350 C620 350 635 366 635 390 V510 H565 Z" fill="#5B5EA6"/>
+  <path d="M350 545 H850" stroke="#E4E5F7" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M400 595 H800" stroke="#E4E5F7" stroke-opacity="0.28" stroke-width="2"/>
+</svg>
