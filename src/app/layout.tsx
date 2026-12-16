@@ -5,6 +5,7 @@ import ThemeRegistry from "@/theme/ThemeRegistry";
 // import IntroSplash from "@/components/animations/IntroSplash";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { GlobalJourneyCrowd } from "@/components/ui/journey-crowd";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   buildPersonJsonLd,
@@ -44,6 +45,7 @@ export default function RootLayout({
         <ThemeRegistry>
           {/* <IntroSplash /> */}
           <Navbar />
+          <GlobalJourneyCrowd />
           <main>{children}</main>
           <Footer />
           <Analytics />

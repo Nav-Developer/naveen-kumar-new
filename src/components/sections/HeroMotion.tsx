@@ -364,8 +364,8 @@ export default function HeroMotion() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   return (
-    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-bg">
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-16 px-5 pb-32 pt-28 md:px-6 lg:grid-cols-[1.25fr_1fr]">
+    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden">
+      <div className="relative z-[2] mx-auto grid w-full max-w-7xl flex-1 items-center gap-16 px-5 pb-32 pt-28 md:px-6 lg:grid-cols-[1.25fr_1fr]">
         {/* ===== TEXT ===== */}
         <div className="min-w-0">
           <motion.div

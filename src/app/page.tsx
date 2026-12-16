@@ -1,5 +1,6 @@
 import Chatbot from "@/components/chatbot/ChatBot";
 import HeroMotion from "@/components/sections/HeroMotion";
+import JourneyCrowd from "@/components/ui/journey-crowd";
 import AboutPage from "@/components/ui/AboutPage";
 import { BlogsSection } from "@/components/ui/BlogsSection";
 import ClientsSection from "@/components/ui/ClientSection";
@@ -32,6 +33,10 @@ export default function Home() {
       />
 
       <HeroMotion />
+
+      <section id="journey">
+        <JourneyCrowd />
+      </section>
 
       <section id="about">
         <AboutPage />

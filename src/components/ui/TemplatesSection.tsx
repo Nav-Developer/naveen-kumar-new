@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -103,6 +104,8 @@ function triggerBrowserDownload(url: string, fileName: string) {
   document.body.removeChild(link);
 }
 
+const emptySubscribe = () => () => {};
+
 export function TemplatesSection({
   showAll = true,
   embedded = false,
@@ -110,6 +113,11 @@ export function TemplatesSection({
   showAll?: boolean;
   embedded?: boolean;
 }) {
+  const isBrowser = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const [activeCat, setActiveCat] = useState<Category>("All");
   const [previewItem, setPreviewItem] = useState<TemplateItem | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState(0);
@@ -851,17 +859,25 @@ export function TemplatesSection({
     </AnimatePresence>
   );
 
+  const portals = isBrowser
+    ? createPortal(
+        <>
+          {previewModal}
+          {modal}
+        </>,
+        document.body,
+      )
+    : null;
+
   return embedded ? (
     <div className="relative mt-24 border-t border-line pt-20">
       {content}
-      {previewModal}
-      {modal}
+      {portals}
     </div>
   ) : (
     <MotionBackground className="relative py-32 px-6">
       {content}
-      {previewModal}
-      {modal}
+      {portals}
     </MotionBackground>
   );
 }

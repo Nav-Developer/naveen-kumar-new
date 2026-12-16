@@ -33,7 +33,7 @@ export default function MotionBackground({
   return (
     <section
       onMouseMove={onMove}
-      className={`relative overflow-hidden bg-bg text-fg ${className}`}
+      className={`relative overflow-hidden text-fg ${className}`}
       style={{ "--mx": "72%", "--my": "40%" } as React.CSSProperties}
     >
       {/* decorative layers (faded at the edges) */}
