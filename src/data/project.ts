@@ -47,15 +47,27 @@ export const projects: ProjectsData = {
       title: "LT Hotel",
       desc: "Karaikudi Family-Run Lodge",
       cat: "Client",
-      status: "In Progress",
+      status: "Live",
       tags: ["Next.js", "MUI", "Tailwind", "GSAP"],
       image: assets.images.lthotel,
       github: "https://github.com/Nav-Developer/LT-Hotel",
       live: "https://lt-hotel.vercel.app/",
     },
 
+    {
+      id: "slm-sand",
+      title: "SLM Sand",
+      desc: "Premium M-Sand and Plastering Sand from Gullapuram",
+      cat: "Client",
+      status: "Live",
+      tags: ["Next.js", "MUI", "Tailwind", "GSAP"],
+      image: assets.images.slm_sand,
+      github: "https://github.com/Nav-Developer/slm-sand",
+      live: "https://slm-sand.vercel.app/",
+    },
+
     // {
-    //   id: "b8c-dance",
+    //   id: "b8c-dance",slm_sand
     //   title: "B8C Dance",
     //   desc: "Dance studio website for a client with class schedule, instructor profiles and booking system.",
     //   cat: "Client",

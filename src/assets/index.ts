@@ -18,6 +18,7 @@ import chatbot from "./Icon/chatbot.png";
 import lthotel from "./Images/lthotel.png";
 import blog2 from "./Images/blog2.png";
 import Lthotellogo from "./Images/Lthotellogo.png";
+import slm_sand from "./Images/slm-sand.png";
 
 const assets = {
   images: {
@@ -37,6 +38,7 @@ const assets = {
     SDVMK,
     lthotel,
     blog2,
+    slm_sand,
   },
   clients: {
     Lthotellogo,
